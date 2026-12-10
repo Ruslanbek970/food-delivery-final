@@ -1,0 +1,68 @@
+{
+  "type": "record",
+  "name": "OrderPlaced",
+  "namespace": "fooddelivery.events",
+  "doc": "Клиент оформил заказ",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string"
+    },
+    {
+      "name": "orderId",
+      "type": "long"
+    },
+    {
+      "name": "occurredAt",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderItem",
+          "fields": [
+            {
+              "name": "dish",
+              "type": "string"
+            },
+            {
+              "name": "qty",
+              "type": "int"
+            },
+            {
+              "name": "price",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "total",
+      "type": "int"
+    },
+    {
+      "name": "address",
+      "type": "string"
+    },
+    {
+      "name": "comment",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}

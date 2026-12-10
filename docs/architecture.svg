@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="900" viewBox="0 0 1820 900" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="a-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9480f"/></marker>
+<marker id="a-status" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1864ab"/></marker>
+<marker id="a-note" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a948a"/></marker>
+<marker id="a-refund" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b8a3e"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1d1b"/></marker>
+</defs>
+<rect width="1820" height="900" fill="#fbfaf7"/>
+<text x="30" y="36" font-size="22" font-weight="700" fill="#1d1d1b" text-anchor="start">Food delivery: high-load event-driven system</text>
+<text x="30" y="58" font-size="13.5" font-weight="400" fill="#6f6b63" text-anchor="start">every service owns its database · services talk only through Kafka · saga with compensation</text>
+<path d="M215.0,102 a75.0,10 0 0,1 150,0 v72 a75.0,10 0 0,1 -150,0 z" fill="#fff4e6" stroke="#1d1d1b" stroke-width="1.3"/>
+<path d="M215.0,102 a75.0,10 0 0,0 150,0" fill="none" stroke="#1d1d1b" stroke-width="1.3"/>
+<text x="290" y="132" font-size="13.5" font-weight="700" fill="#1d1d1b" text-anchor="middle">orders_db</text>
+<text x="290" y="150" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">LEADER · writes</text>
+<text x="290" y="165" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">orders: RANGE by month</text>
+<path d="M405.0,102 a75.0,10 0 0,1 150,0 v72 a75.0,10 0 0,1 -150,0 z" fill="#fff4e6" stroke="#1d1d1b" stroke-width="1.3"/>
+<path d="M405.0,102 a75.0,10 0 0,0 150,0" fill="none" stroke="#1d1d1b" stroke-width="1.3"/>
+<text x="480" y="132" font-size="13.5" font-weight="700" fill="#1d1d1b" text-anchor="middle">orders_db</text>
+<text x="480" y="150" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">REPLICA · reads</text>
+<text x="480" y="165" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">hot standby, read-only</text>
+<path d="M1065.0,102 a95.0,10 0 0,1 190,0 v72 a95.0,10 0 0,1 -190,0 z" fill="#fff4e6" stroke="#1d1d1b" stroke-width="1.3"/>
+<path d="M1065.0,102 a95.0,10 0 0,0 190,0" fill="none" stroke="#1d1d1b" stroke-width="1.3"/>
+<text x="1160" y="132" font-size="13.5" font-weight="700" fill="#1d1d1b" text-anchor="middle">payments_db</text>
+<text x="1160" y="150" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">wallets · payments</text>
+<text x="1160" y="165" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">outbox · processed_events</text>
+<path d="M675.0,102 a95.0,10 0 0,1 190,0 v72 a95.0,10 0 0,1 -190,0 z" fill="#fff4e6" stroke="#1d1d1b" stroke-width="1.3"/>
+<path d="M675.0,102 a95.0,10 0 0,0 190,0" fill="none" stroke="#1d1d1b" stroke-width="1.3"/>
+<text x="770" y="132" font-size="13.5" font-weight="700" fill="#1d1d1b" text-anchor="middle">restaurant_db</text>
+<text x="770" y="150" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">dishes · kitchen_tickets</text>
+<text x="770" y="165" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">outbox · processed_events</text>
+<path d="M1455.0,102 a95.0,10 0 0,1 190,0 v72 a95.0,10 0 0,1 -190,0 z" fill="#fff4e6" stroke="#1d1d1b" stroke-width="1.3"/>
+<path d="M1455.0,102 a95.0,10 0 0,0 190,0" fill="none" stroke="#1d1d1b" stroke-width="1.3"/>
+<text x="1550" y="132" font-size="13.5" font-weight="700" fill="#1d1d1b" text-anchor="middle">delivery_db</text>
+<text x="1550" y="150" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">couriers · deliveries</text>
+<text x="1550" y="165" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">outbox · processed_events</text>
+<path d="M367,138 L403,138" fill="none" stroke="#1d1d1b" stroke-width="1.6" marker-end="url(#a-ink)"/>
+<text x="385" y="126" font-size="11" font-weight="600" fill="#6f6b63" text-anchor="middle">WAL</text>
+<rect x="255.0" y="250" width="250" height="118" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="380.0" y="276" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Order Service :8000</text>
+<text x="380.0" y="298" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">REST API + UI · menu with prices</text>
+<text x="380.0" y="316" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">Idempotency-Key, read routing by LSN</text>
+<text x="380.0" y="334" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">consumer: updates order status</text>
+<rect x="645.0" y="250" width="250" height="118" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="770.0" y="276" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Restaurant Service</text>
+<text x="770.0" y="298" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">reserves all dishes atomically</text>
+<text x="770.0" y="316" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">releases them if payment fails</text>
+<text x="770.0" y="334" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">scale: --scale restaurant-service=3</text>
+<rect x="1035.0" y="250" width="250" height="118" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="1160.0" y="276" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Payment Service :8001</text>
+<text x="1160.0" y="298" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">wallet: UPDATE … WHERE balance ≥ X</text>
+<text x="1160.0" y="316" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">charges after dishes are reserved</text>
+<text x="1160.0" y="334" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">REST /wallets for the UI</text>
+<rect x="1425.0" y="250" width="250" height="118" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="1550.0" y="276" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Courier Service</text>
+<text x="1550.0" y="298" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">starts after PaymentCompleted</text>
+<text x="1550.0" y="316" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">FOR UPDATE SKIP LOCKED</text>
+<text x="1550.0" y="334" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">delivery timer → OrderDelivered</text>
+<path d="M290,250 L290,186" fill="none" stroke="#1d1d1b" stroke-width="1.4"/>
+<path d="M480,250 L480,186" fill="none" stroke="#1d1d1b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M1160,250 L1160,186" fill="none" stroke="#1d1d1b" stroke-width="1.4"/>
+<path d="M770,250 L770,186" fill="none" stroke="#1d1d1b" stroke-width="1.4"/>
+<path d="M1550,250 L1550,186" fill="none" stroke="#1d1d1b" stroke-width="1.4"/>
+<rect x="20" y="260" width="150" height="96" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="95.0" y="286" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Browser UI</text>
+<text x="95.0" y="308" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">menu · cart · wallet</text>
+<text x="95.0" y="326" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">live order status</text>
+<path d="M170,296 L255.0,296" fill="none" stroke="#1d1d1b" stroke-width="1.8" marker-end="url(#a-ink)"/>
+<text x="212" y="287" font-size="11.5" font-weight="600" fill="#6f6b63" text-anchor="middle">HTTP/JSON</text>
+<path d="M95,260 L95,226 L1060,226 L1060,250" fill="none" stroke="#1d1d1b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-ink)"/>
+<text x="960" y="219" font-size="11.5" font-weight="600" fill="#6f6b63" text-anchor="middle">wallet API</text>
+<rect x="250" y="440" width="1540" height="192" rx="14" fill="#eef3fb" stroke="#a5b8d8" stroke-width="1.5"/>
+<text x="268" y="468" font-size="15" font-weight="700" fill="#1d3557" text-anchor="start">Kafka cluster</text>
+<text x="268" y="490" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">3 brokers · KRaft</text>
+<text x="268" y="509" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">Raft consensus</text>
+<text x="268" y="528" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">replication factor 3</text>
+<text x="268" y="547" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">min.insync.replicas 2</text>
+<text x="268" y="566" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">acks=all · Avro values</text>
+<text x="268" y="585" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">3 partitions per topic</text>
+<text x="268" y="604" font-size="12.5" font-weight="500" fill="#33507a" text-anchor="start">key = orderId</text>
+<rect x="500.0" y="505" width="150" height="34" rx="17" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+<text x="575" y="527" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">orders</text>
+<rect x="890.0" y="505" width="150" height="34" rx="17" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+<text x="965" y="527" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">restaurant</text>
+<rect x="1280.0" y="505" width="150" height="34" rx="17" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+<text x="1355" y="527" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">payments</text>
+<rect x="1570.0" y="505" width="150" height="34" rx="17" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+<text x="1645" y="527" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">delivery</text>
+<rect x="1435.0" y="567" width="130" height="34" rx="17" fill="#fff" stroke="#9a948a" stroke-width="2"/>
+<text x="1500" y="589" font-size="14" font-weight="700" fill="#9a948a" text-anchor="middle">dead-letter</text>
+<text x="1500" y="616" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">poison messages</text>
+<path d="M430,368 L545,505" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<text x="482" y="410" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="5">OrderPlaced</text>
+<path d="M605,505 L715,368" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<path d="M825,368 L935,505" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<text x="878" y="402" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="5">OrderAccepted /</text>
+<text x="878" y="418" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start">OrderRejected</text>
+<path d="M995,505 L1105,368" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<path d="M1215,368 L1325,505" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<text x="1268" y="402" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="5">PaymentCompleted /</text>
+<text x="1268" y="418" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start">PaymentFailed</text>
+<path d="M1385,505 L1495,368" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<path d="M1600,368 L1640,505" fill="none" stroke="#d9480f" stroke-width="2.4" marker-end="url(#a-flow)"/>
+<text x="1622" y="402" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="5">CourierAssigned /</text>
+<text x="1622" y="418" font-size="12.5" font-weight="600" fill="#d9480f" text-anchor="start">OrderDelivered</text>
+<path d="M1310,539 L1310,570 L760,570 L760,368" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a-refund)"/>
+<text x="1160" y="563" font-size="12.5" font-weight="700" fill="#2b8a3e" text-anchor="middle" paint-order="stroke" stroke="#eef3fb" stroke-width="5">PaymentFailed → release dishes</text>
+<path d="M1325,539 L1325,666" fill="none" stroke="#1864ab" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M935,539 L935,666" fill="none" stroke="#1864ab" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M1615,539 L1615,666" fill="none" stroke="#1864ab" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M1615,666 L225,666 L225,330 L255.0,330" fill="none" stroke="#1864ab" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a-status)"/>
+<text x="245" y="658" font-size="12.5" font-weight="700" fill="#1864ab" text-anchor="start">status updates → Order Service (consumer group order-service)</text>
+<rect x="1010" y="760" width="260" height="84" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="1140.0" y="786" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Notification Service</text>
+<text x="1140.0" y="808" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">consumes all 4 topics</text>
+<text x="1140.0" y="826" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">stores a message per event</text>
+<path d="M1355.0,764 a85.0,10 0 0,1 170,0 v72 a85.0,10 0 0,1 -170,0 z" fill="#fff4e6" stroke="#1d1d1b" stroke-width="1.3"/>
+<path d="M1355.0,764 a85.0,10 0 0,0 170,0" fill="none" stroke="#1d1d1b" stroke-width="1.3"/>
+<text x="1440" y="794" font-size="13.5" font-weight="700" fill="#1d1d1b" text-anchor="middle">notifications_db</text>
+<text x="1440" y="812" font-size="11.5" font-weight="400" fill="#6f6b63" text-anchor="middle">notifications</text>
+<path d="M1270,802 L1355,802" fill="none" stroke="#1d1d1b" stroke-width="1.4"/>
+<path d="M605,539 L605,592 L1073.125,760" fill="none" stroke="#9a948a" stroke-width="1.3" marker-end="url(#a-note)"/>
+<path d="M995,539 L995,592 L1121.875,760" fill="none" stroke="#9a948a" stroke-width="1.3" marker-end="url(#a-note)"/>
+<path d="M1385,539 L1385,592 L1170.625,760" fill="none" stroke="#9a948a" stroke-width="1.3" marker-end="url(#a-note)"/>
+<path d="M1675,539 L1675,592 L1206.875,760" fill="none" stroke="#9a948a" stroke-width="1.3" marker-end="url(#a-note)"/>
+<rect x="30" y="440" width="190" height="96" rx="10" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.5"/>
+<text x="125.0" y="466" font-size="16" font-weight="700" fill="#1d1d1b" text-anchor="middle">Schema Registry :8081</text>
+<text x="125.0" y="488" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">Avro schema per event</text>
+<text x="125.0" y="506" font-size="12.5" font-weight="400" fill="#6f6b63" text-anchor="middle">compatibility: BACKWARD</text>
+<path d="M220,488 L250,488" fill="none" stroke="#1d1d1b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<rect x="30" y="760" width="560" height="112" rx="10" fill="#fff" stroke="#cfc8b8"/>
+<path d="M46,784 L100,784" fill="none" stroke="#d9480f" stroke-width="2" marker-end="url(#a-flow)"/>
+<text x="114" y="788" font-size="12.5" font-weight="400" fill="#1d1d1b" text-anchor="start">event flow of the saga (producer → topic → consumer)</text>
+<path d="M46,807 L100,807" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a-refund)"/>
+<text x="114" y="811" font-size="12.5" font-weight="400" fill="#1d1d1b" text-anchor="start">compensating action: return reserved dishes to stock</text>
+<path d="M46,830 L100,830" fill="none" stroke="#1864ab" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-status)"/>
+<text x="114" y="834" font-size="12.5" font-weight="400" fill="#1d1d1b" text-anchor="start">status events consumed by Order Service</text>
+<path d="M46,853 L100,853" fill="none" stroke="#9a948a" stroke-width="2" marker-end="url(#a-note)"/>
+<text x="114" y="857" font-size="12.5" font-weight="400" fill="#1d1d1b" text-anchor="start">Notification Service subscriptions</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMWU3YjM1Zi1iZmYxLTQ1MWMtOGJhNi04ZTc4NjE5Yjk4MWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCgxSH7KfeFi23JqvtA1N/wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZmExM2M0ZS1kMjQ1LTRiOTgtOWQ0Ny0wZGFhM2E4NGI2NzVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoW2LeiwNiRyvPCRtFbd1qDAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggz0Fsxd2oGLI/3Yar/gjV9wntZJdZQ9KlT91MoAjtUNCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJO8lPndYhfgyO3deFujo/MAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDIQrGOWRPZdwecIvw3Z+XceuNiw3KF+qpBR6PYdCOPbZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUDEZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMxZTdiMzVmLWJmZjEtNDUxYy04YmE2LThlNzg2MTliOTgxZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNmNmYyYzM5LTNkODItNDYwMi05MWMxLWJlZWE0MDFjZDU2NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDPQWzF3agYsj/dhqv+CNX3Ce1kl1lD0qVP3UygCO1Q0KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTh6uZbm+ORTF3nX6vjZJeOn+mwMLj5xO/jCMceAjHf2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQTuyPHL/1fdFvdN8v8OPBloWEhICiTsX1J98FXtK+Cl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQL0We2FQ/V96Ifgl4/xMkdVNj+D3OnJjlFUPJ5qlZmwlWqxLj5axgbr1ukyb3Q0N3ndaJxQ4spNEnqxh2mueU6I=</c2pa:manifest></metadata></svg>

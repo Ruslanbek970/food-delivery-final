@@ -1,0 +1,36 @@
+{
+  "type": "record",
+  "name": "PaymentFailed",
+  "namespace": "fooddelivery.events",
+  "doc": "Списать деньги не получилось, ресторан снимет резерв блюд",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string"
+    },
+    {
+      "name": "orderId",
+      "type": "long"
+    },
+    {
+      "name": "occurredAt",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "string"
+    },
+    {
+      "name": "amount",
+      "type": "int"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "type": "record",
+  "name": "OrderAccepted",
+  "namespace": "fooddelivery.events",
+  "doc": "Ресторан зарезервировал все блюда заказа, ждём оплату",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string"
+    },
+    {
+      "name": "orderId",
+      "type": "long"
+    },
+    {
+      "name": "occurredAt",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderItem",
+          "fields": [
+            {
+              "name": "dish",
+              "type": "string"
+            },
+            {
+              "name": "qty",
+              "type": "int"
+            },
+            {
+              "name": "price",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "total",
+      "type": "int"
+    },
+    {
+      "name": "address",
+      "type": "string"
+    }
+  ]
+}

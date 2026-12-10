@@ -1,0 +1,250 @@
+x-kafka-env: &kafka-env
+  CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qg
+  KAFKA_PROCESS_ROLES: broker,controller
+  KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9093,2@kafka-2:9093,3@kafka-3:9093
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  KAFKA_MIN_INSYNC_REPLICAS: 2
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+  KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  KAFKA_HEAP_OPTS: "-Xmx256M -Xms256M"
+
+x-kafka-health: &kafka-health
+  test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+  interval: 5s
+  timeout: 10s
+  retries: 40
+  start_period: 20s
+
+x-app-env: &app-env
+  KAFKA_BOOTSTRAP: kafka-1:9092,kafka-2:9092,kafka-3:9092
+  SCHEMA_REGISTRY_URL: http://schema-registry:8081
+
+x-app-depends: &app-depends
+  kafka-init: { condition: service_completed_successfully }
+  schema-registry: { condition: service_healthy }
+
+x-pg-env: &pg-env
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+
+services:
+  kafka-1:
+    image: apache/kafka:3.8.0
+    container_name: kafka-1
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 1
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:9092
+    healthcheck: *kafka-health
+
+  kafka-2:
+    image: apache/kafka:3.8.0
+    container_name: kafka-2
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 2
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:9092
+    healthcheck: *kafka-health
+
+  kafka-3:
+    image: apache/kafka:3.8.0
+    container_name: kafka-3
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 3
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-3:9092
+    healthcheck: *kafka-health
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    container_name: kafka-init
+    depends_on:
+      kafka-1: { condition: service_healthy }
+      kafka-2: { condition: service_healthy }
+      kafka-3: { condition: service_healthy }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        for t in orders payments restaurant delivery; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092 --create --if-not-exists --topic $$t \
+            --partitions 3 --replication-factor 3 --config min.insync.replicas=2
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092 --create --if-not-exists --topic dead-letter \
+          --partitions 1 --replication-factor 3 --config min.insync.replicas=2
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092 --describe --topic orders
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.7.1
+    container_name: schema-registry
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka-1:9092,PLAINTEXT://kafka-2:9092,PLAINTEXT://kafka-3:9092
+      SCHEMA_REGISTRY_KAFKASTORE_TOPIC_REPLICATION_FACTOR: 3
+      SCHEMA_REGISTRY_SCHEMA_COMPATIBILITY_LEVEL: backward
+      SCHEMA_REGISTRY_HEAP_OPTS: "-Xms128M -Xmx256M"
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081/subjects > /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 15s
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    container_name: kafka-ui
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: food-delivery
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+      KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
+    depends_on:
+      schema-registry: { condition: service_healthy }
+
+  orders-db:
+    image: postgres:16-alpine
+    container_name: orders-db
+    environment:
+      <<: *pg-env
+      POSTGRES_DB: orders_db
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /docker-entrypoint-initdb.d/10-replication.sh <<'EOF'
+        psql -v ON_ERROR_STOP=1 -U postgres -d orders_db -c "CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD 'replicator'"
+        echo "host replication replicator all scram-sha-256" >> "$$PGDATA/pg_hba.conf"
+        EOF
+        exec docker-entrypoint.sh postgres -c wal_level=replica -c max_wal_senders=5 -c wal_keep_size=256MB
+    volumes:
+      - ./scripts:/scripts:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d orders_db"]
+      interval: 3s
+      retries: 30
+
+  orders-db-replica:
+    image: postgres:16-alpine
+    container_name: orders-db-replica
+    environment:
+      <<: *pg-env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          echo "replica: copying a snapshot of the leader with pg_basebackup"
+          until su-exec postgres sh -c 'PGPASSWORD=replicator pg_basebackup -h orders-db -U replicator -D "$$PGDATA" -R -X stream --checkpoint=fast'; do
+            echo "replica: leader is not ready yet, retry in 2 s"
+            rm -rf "$$PGDATA"/*
+            sleep 2
+          done
+        fi
+        chown -R postgres:postgres "$$PGDATA"
+        chmod 700 "$$PGDATA"
+        exec su-exec postgres postgres -c hot_standby=on
+    depends_on:
+      orders-db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d orders_db"]
+      interval: 3s
+      retries: 40
+
+  payments-db:
+    image: postgres:16-alpine
+    container_name: payments-db
+    environment:
+      <<: *pg-env
+      POSTGRES_DB: payments_db
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d payments_db"], interval: 3s, retries: 30 }
+
+  restaurant-db:
+    image: postgres:16-alpine
+    container_name: restaurant-db
+    environment:
+      <<: *pg-env
+      POSTGRES_DB: restaurant_db
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d restaurant_db"], interval: 3s, retries: 30 }
+
+  delivery-db:
+    image: postgres:16-alpine
+    container_name: delivery-db
+    environment:
+      <<: *pg-env
+      POSTGRES_DB: delivery_db
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d delivery_db"], interval: 3s, retries: 30 }
+
+  notifications-db:
+    image: postgres:16-alpine
+    container_name: notifications-db
+    environment:
+      <<: *pg-env
+      POSTGRES_DB: notifications_db
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d notifications_db"], interval: 3s, retries: 30 }
+
+  order-service:
+    build: { context: ., dockerfile: order-service/Dockerfile }
+    container_name: order-service
+    ports:
+      - "8000:8000"
+    environment:
+      <<: *app-env
+      DB_DSN: postgresql://postgres:postgres@orders-db:5432/orders_db
+      DB_REPLICA_DSN: postgresql://postgres:postgres@orders-db-replica:5432/orders_db
+    depends_on:
+      <<: *app-depends
+      orders-db: { condition: service_healthy }
+      orders-db-replica: { condition: service_healthy }
+
+  payment-service:
+    build: { context: ., dockerfile: payment-service/Dockerfile }
+    container_name: payment-service
+    ports:
+      - "8001:8000"
+    environment:
+      <<: *app-env
+      DB_DSN: postgresql://postgres:postgres@payments-db:5432/payments_db
+    depends_on:
+      <<: *app-depends
+      payments-db: { condition: service_healthy }
+
+  restaurant-service:
+    build: { context: ., dockerfile: restaurant-service/Dockerfile }
+    environment:
+      <<: *app-env
+      DB_DSN: postgresql://postgres:postgres@restaurant-db:5432/restaurant_db
+      COOKING_SECONDS: "2"
+    depends_on:
+      <<: *app-depends
+      restaurant-db: { condition: service_healthy }
+
+  courier-service:
+    build: { context: ., dockerfile: courier-service/Dockerfile }
+    container_name: courier-service
+    environment:
+      <<: *app-env
+      DB_DSN: postgresql://postgres:postgres@delivery-db:5432/delivery_db
+      DELIVERY_SECONDS: "10"
+    depends_on:
+      <<: *app-depends
+      delivery-db: { condition: service_healthy }
+
+  notification-service:
+    build: { context: ., dockerfile: notification-service/Dockerfile }
+    container_name: notification-service
+    environment:
+      <<: *app-env
+      DB_DSN: postgresql://postgres:postgres@notifications-db:5432/notifications_db
+    depends_on:
+      <<: *app-depends
+      notifications-db: { condition: service_healthy }

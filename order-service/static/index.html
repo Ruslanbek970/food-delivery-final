@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доставка еды</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1d1b; --muted: #6f6b63; --line: #e6e1d6;
+    --accent: #d9480f; --accent-ink: #ffffff; --ok: #2b8a3e; --warn: #e67700; --bad: #c92a2a; --info: #1864ab;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  h1 small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  h2 { margin: 0 0 12px; font-size: 16px; }
+  .who { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .wallet { padding: 6px 12px; border-radius: 999px; background: #fff4e6; font-weight: 600; font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; padding: 20px 24px; max-width: 1300px; margin: 0 auto; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stack { display: grid; gap: 20px; align-content: start; }
+  .menu { display: grid; gap: 8px; }
+  .dish { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .dish b { display: block; }
+  .dish span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .qty { display: flex; align-items: center; gap: 8px; }
+  .qty output { min-width: 18px; text-align: center; font-weight: 600; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.round { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 16px; width: 100%; }
+  button.primary:disabled { opacity: .5; cursor: default; }
+  button.link { border: 0; background: none; color: var(--info); padding: 0; text-decoration: underline; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .form { display: grid; gap: 10px; margin-top: 12px; }
+  .total { display: flex; justify-content: space-between; font-weight: 600; font-size: 17px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .msg { min-height: 20px; font-size: 13px; color: var(--muted); }
+  .msg.err { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 500; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #fff; }
+  .s-PLACED { background: #868e96; } .s-ACCEPTED { background: var(--warn); } .s-PAID { background: var(--info); }
+  .s-ON_THE_WAY { background: #7048e8; } .s-DELIVERED { background: var(--ok); }
+  .s-PAYMENT_FAILED, .s-CANCELLED { background: var(--bad); }
+  .note { color: var(--muted); font-size: 12px; }
+  .source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .dot.replica { background: var(--ok); } .dot.leader { background: var(--warn); }
+  .empty { color: var(--muted); padding: 16px 0; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } header { padding: 12px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Доставка еды<small></small></h1>
+  <div class="who">
+    <label>Клиент <select id="customer"></select></label>
+    <span class="wallet" id="balance">…</span>
+    <button id="topup">Пополнить +10 000 ₸</button>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+    <section>
+      <h2>Меню</h2>
+      <div class="menu" id="menu"></div>
+      <div class="total"><span>Итого</span><span id="total">0 ₸</span></div>
+      <div class="form">
+        <label>Адрес <input id="address" value="Almaty, Abay 10"></label>
+        <label>Комментарий <input id="comment" placeholder="например, без лука"></label>
+        <button class="primary" id="order" disabled>Оформить заказ</button>
+        <div class="msg" id="msg"></div>
+        <button class="link" id="repeat" hidden>Отправить тот же запрос ещё раз (тот же Idempotency-Key)</button>
+      </div>
+    </section>
+    <section>
+      <h2>Продажи за 30 дней <span class="note" id="stats-source"></span></h2>
+      <table><thead><tr><th>Блюдо</th><th>Порций</th><th>Выручка</th></tr></thead><tbody id="stats"></tbody></table>
+    </section>
+  </div>
+
+  <section>
+    <h2>Мои заказы</h2>
+    <div class="source" id="source"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Состав</th><th>Сумма</th><th>Статус</th><th>Курьер / причина</th></tr></thead>
+      <tbody id="orders"></tbody>
+    </table></div>
+    <div class="empty" id="empty" hidden>Заказов пока нет</div>
+  </section>
+</main>
+
+<script>
+const PAY = `${location.protocol}//${location.hostname}:8001`;
+const STATUS = {
+  PLACED: "Оформлен", ACCEPTED: "Блюда зарезервированы", CANCELLED: "Нет блюд, отменён",
+  PAID: "Оплачен", PAYMENT_FAILED: "Оплата не прошла", ON_THE_WAY: "Курьер в пути", DELIVERED: "Доставлен",
+};
+const $ = (id) => document.getElementById(id);
+const money = (n) => `${Number(n).toLocaleString("ru-RU")} ₸`;
+let menu = [], cart = {}, lastRequest = null, knownLsn = null;
+
+const lsnValue = (lsn) => { const [hi, lo] = lsn.split("/"); return (BigInt("0x" + hi) << 32n) + BigInt("0x" + lo); };
+function remember(lsn) {
+  if (lsn && (!knownLsn || lsnValue(lsn) > lsnValue(knownLsn))) knownLsn = lsn;
+}
+
+async function loadCustomers() {
+  const wallets = await (await fetch(`${PAY}/wallets`)).json();
+  const current = $("customer").value || "Ruslan";
+  $("customer").innerHTML = wallets.map((w) => `<option>${w.customer}</option>`).join("");
+  $("customer").value = wallets.some((w) => w.customer === current) ? current : wallets[0].customer;
+}
+
+async function loadBalance() {
+  try {
+    const r = await fetch(`${PAY}/wallets/${encodeURIComponent($("customer").value)}`);
+    $("balance").textContent = r.ok ? money((await r.json()).balance) : "нет кошелька";
+  } catch { $("balance").textContent = "кошелёк недоступен"; }
+}
+
+function renderMenu() {
+  $("menu").innerHTML = menu.map((d) => `
+    <div class="dish">
+      <div><b>${d.title}</b><span>${money(d.price)}</span></div>
+      <div class="qty">
+        <button class="round" data-dish="${d.dish}" data-step="-1">−</button>
+        <output>${cart[d.dish] || 0}</output>
+        <button class="round" data-dish="${d.dish}" data-step="1">+</button>
+      </div>
+    </div>`).join("");
+  const total = menu.reduce((s, d) => s + (cart[d.dish] || 0) * d.price, 0);
+  $("total").textContent = money(total);
+  $("order").disabled = total === 0;
+}
+
+$("menu").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-dish]");
+  if (!b) return;
+  const n = Math.max(0, Math.min(20, (cart[b.dataset.dish] || 0) + Number(b.dataset.step)));
+  cart[b.dataset.dish] = n;
+  renderMenu();
+});
+
+async function send(request) {
+  const r = await fetch("/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Idempotency-Key": request.key },
+    body: JSON.stringify(request.body),
+  });
+  const data = await r.json();
+  if (!r.ok) {
+    $("msg").className = "msg err";
+    $("msg").textContent = typeof data.detail === "string" ? data.detail : "Проверьте данные заказа";
+    return;
+  }
+  remember(data.lsn);
+  $("msg").className = "msg";
+  $("msg").textContent = data.duplicate
+    ? `HTTP ${r.status}: повторный запрос, новый заказ не создан, это тот же заказ #${data.orderId}`
+    : `HTTP ${r.status}: заказ #${data.orderId} принят, дальше всё идёт асинхронно`;
+  refreshOrders();
+}
+
+$("order").addEventListener("click", async () => {
+  const items = Object.entries(cart).filter(([, q]) => q > 0).map(([dish, qty]) => ({ dish, qty }));
+  lastRequest = {
+    key: crypto.randomUUID(),
+    body: { customer: $("customer").value, address: $("address").value, comment: $("comment").value || null, items },
+  };
+  $("order").disabled = true;
+  await send(lastRequest);
+  cart = {};
+  renderMenu();
+  $("repeat").hidden = false;
+  setTimeout(loadBalance, 800);
+});
+
+$("repeat").addEventListener("click", () => lastRequest && send(lastRequest));
+
+$("topup").addEventListener("click", async () => {
+  await fetch(`${PAY}/wallets/${encodeURIComponent($("customer").value)}/topup`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ amount: 10000 }),
+  });
+  loadBalance();
+});
+
+$("customer").addEventListener("change", () => { knownLsn = null; loadBalance(); refreshOrders(); });
+
+async function refreshOrders() {
+  const headers = knownLsn ? { "X-Min-LSN": knownLsn } : {};
+  try {
+    const r = await fetch(`/orders?customer=${encodeURIComponent($("customer").value)}`, { headers });
+    const orders = await r.json();
+    const source = r.headers.get("X-Read-From");
+    remember(r.headers.get("X-LSN"));
+    $("source").innerHTML = `<span><span class="dot ${source}"></span>читаем с ${source === "replica" ? "реплики" : "лидера"}</span>
+      <span>LSN ${r.headers.get("X-LSN")}</span>${knownLsn ? `<span>нужен не меньше ${knownLsn}</span>` : ""}`;
+    $("empty").hidden = orders.length > 0;
+    $("orders").innerHTML = orders.map((o) => `
+      <tr>
+        <td class="num">${o.id}</td>
+        <td>${o.items.map((i) => `${i.qty} × ${i.dish}`).join(", ")}${o.comment ? `<div class="note">${o.comment}</div>` : ""}</td>
+        <td class="num">${money(o.total)}</td>
+        <td><span class="chip s-${o.status}">${STATUS[o.status] || o.status}</span></td>
+        <td>${o.courier || ""}${o.note ? `<div class="note">${o.note}</div>` : ""}</td>
+      </tr>`).join("");
+  } catch { $("source").textContent = "Order Service недоступен"; }
+}
+
+async function refreshStats() {
+  try {
+    const r = await fetch("/stats");
+    const rows = await r.json();
+    $("stats-source").textContent = `(с ${r.headers.get("X-Read-From") === "replica" ? "реплики" : "лидера"})`;
+    $("stats").innerHTML = rows.length
+      ? rows.map((s) => `<tr><td>${s.dish}</td><td class="num">${s.portions}</td><td class="num">${money(s.revenue)}</td></tr>`).join("")
+      : `<tr><td colspan="3" class="note">Пока нет доставленных заказов</td></tr>`;
+  } catch {}
+}
+
+(async () => {
+  menu = await (await fetch("/menu")).json();
+  renderMenu();
+  await loadCustomers();
+  loadBalance();
+  refreshOrders();
+  refreshStats();
+  setInterval(refreshOrders, 1000);
+  setInterval(loadBalance, 3000);
+  setInterval(refreshStats, 5000);
+})();
+</script>
+</body>
+</html>

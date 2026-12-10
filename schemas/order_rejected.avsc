@@ -1,0 +1,32 @@
+{
+  "type": "record",
+  "name": "OrderRejected",
+  "namespace": "fooddelivery.events",
+  "doc": "Ресторан не может приготовить заказ, деньги не списывались",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string"
+    },
+    {
+      "name": "orderId",
+      "type": "long"
+    },
+    {
+      "name": "occurredAt",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "string"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    }
+  ]
+}

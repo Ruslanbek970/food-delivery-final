@@ -1,0 +1,32 @@
+{
+  "type": "record",
+  "name": "CourierAssigned",
+  "namespace": "fooddelivery.events",
+  "doc": "Курьер назначен и выехал",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string"
+    },
+    {
+      "name": "orderId",
+      "type": "long"
+    },
+    {
+      "name": "occurredAt",
+      "type": "string"
+    },
+    {
+      "name": "courier",
+      "type": "string"
+    },
+    {
+      "name": "address",
+      "type": "string"
+    }
+  ]
+}

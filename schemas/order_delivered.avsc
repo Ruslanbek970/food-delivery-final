@@ -1,0 +1,28 @@
+{
+  "type": "record",
+  "name": "OrderDelivered",
+  "namespace": "fooddelivery.events",
+  "doc": "Заказ доставлен",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string"
+    },
+    {
+      "name": "orderId",
+      "type": "long"
+    },
+    {
+      "name": "occurredAt",
+      "type": "string"
+    },
+    {
+      "name": "courier",
+      "type": "string"
+    }
+  ]
+}
